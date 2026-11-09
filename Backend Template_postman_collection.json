@@ -1,0 +1,197 @@
+{
+  "info": {
+    "_postman_id": "78b8ec64-d93d-4e2f-bee1-61c8f121285b",
+    "name": "Backend Template (Prisma + auth)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58474944",
+    "_collection_link": "https://go.postman.co/collection/58474944-78b8ec64-d93d-4e2f-bee1-61c8f121285b?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Password Reset",
+      "item": [
+        {
+          "name": "Reset Password",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"user@example.com\",\n    \"password\": \"123abc!!!\",\n    \"token\": \"2fab4c178440683dc1cc2281597fb724b2cd6af74deccd80d32b867b83035b84\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/auth/reset-password",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "auth",
+                "reset-password"
+              ]
+            },
+            "description": "Sets a new password using the token received from the reset email.\n\n**Request Body**\n\n| Field | Type | Required |\n| --- | --- | --- |\n| `email` | string | Yes |\n| `password` | string | Yes |\n| `token` | string | Yes |\n\n**Success** **`200 OK`**\n\n``` json\n{\n  \"success\": true\n}\n\n ```"
+          },
+          "response": []
+        },
+        {
+          "name": "Request Password Reset",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"user@example.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/auth/reset-password",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "auth",
+                "reset-password"
+              ]
+            },
+            "description": "Sends a password reset link to the given email address.\n\n**Request Body**\n\n| Field | Type | Required |\n| --- | --- | --- |\n| `email` | string | Yes |\n\n**Success** **`200 OK`**\n\n``` json\n{\n  \"success\": true\n}\n\n ```"
+          },
+          "response": []
+        }
+      ],
+      "description": "**Account password reset**\n\n- Request Password Reset (Send link to frontend for a password reset form)\n    \n- Reset Password (Form change result sent to backend for final password reset)"
+    },
+    {
+      "name": "Main Auth",
+      "item": [
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/auth/logout",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "auth",
+                "logout"
+              ]
+            },
+            "description": "Ends the current session and invalidates the JWT.\n\n**Success** **`200 OK`**\n\n``` json\n{\n  \"success\": true,\n  \"message\": \"Logged out successfully\"\n}\n\n ```"
+          },
+          "response": []
+        },
+        {
+          "name": "Signup",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n\t\"email\": \"user+1@example.com\",\n    \"password\": \"123abc!!!\",\n    \"confirm_password\": \"123abc!!!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/auth/sign-up",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "auth",
+                "sign-up"
+              ]
+            },
+            "description": "Creates a new user account with email and password.\n\n**Request Body**\n\n| Field | Type | Required |\n|-------|------|----------|\n| `email` | string | Yes |\n| `password` | string | Yes |\n| `confirm_password` | string | Yes |\n\n**Success `201 Created`**\n\n```json\n{\n  \"user\": {\n    \"id\": 3,\n    \"email\": \"user@example.com\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n\t\"email\": \"user@example.com\",\n    \"password\": \"123abc!!!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/auth/sign-in",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "auth",
+                "sign-in"
+              ]
+            },
+            "description": "Signs in a user with email and password and returns their profile. (JWT Session token)\n\n**Request Body**\n\n| Field | Type | Required |\n| --- | --- | --- |\n| `email` | string | Yes |\n| `password` | string | Yes |\n\n**Success** **`200 OK`**\n\n``` json\n{\n  \"user\": {\n    \"id\": 1,\n    \"username\": null\n  }\n}\n\n ```"
+          },
+          "response": []
+        },
+        {
+          "name": "Me",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/auth/me",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "auth",
+                "me"
+              ]
+            },
+            "description": "Returns the profile of the currently authenticated user based on the session token.\n\n**Success** **`200 OK`**\n\n``` json\n{\n  \"success\": true,\n  \"data\": {\n    \"id\": 2,\n    \"username\": null,\n    \"email\": \"user@example.com\",\n    \"verified\": false\n  }\n}\n\n ```"
+          },
+          "response": []
+        }
+      ],
+      "description": "**Main auth (email & password)**\n\n- Register (email,password,confirm_password)\n    \n- Login (email,password)\n    \n- Logout (JWT Session token)"
+    }
+  ],
+  "variable": [
+    {
+      "key": "json_web_token_0pwn",
+      "secret": true
+    }
+  ]
+}
