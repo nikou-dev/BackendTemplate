@@ -1,6 +1,7 @@
 import crypto from "crypto";
 
 import prisma from "../db";
+
 import buildVerificationEmail from "@/utils/email/templates/verify";
 import { resend } from "@/utils/email/resend";
 

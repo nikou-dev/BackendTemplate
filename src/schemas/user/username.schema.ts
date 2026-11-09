@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const usernameSchema = z
+const usernameSchema = z
   .string()
   .min(3, {
     message: "INVALID_USERNAME_LENGTH",
@@ -11,3 +11,5 @@ export const usernameSchema = z
   .regex(/^[a-z0-9 ]+$/, {
     message: "INVALID_USERNAME_CHARACTERS",
   });
+
+export default usernameSchema;

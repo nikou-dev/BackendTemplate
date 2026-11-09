@@ -4,13 +4,14 @@ import cors from "cors";
 
 // Get routes & load env
 import { Routes } from "@/routes/index";
+import { getLocalIPv4 } from "./utils/getLocalIPv4";
 import errorHandler from '@/middleware/errorHandler';
 
 // Create app
 const app = express();
 
 // List of allowed cors origins
-const allowedOrigins = process.env.FRONTEND_URL?.split(";") || [ "*" ];
+const allowedOrigins = (process.env.FRONTEND_URL?.split(";") || [ "*" ]).concat(...getLocalIPv4());
 const allOriginsAllowed = allowedOrigins.includes("*");
 
 // Add cors

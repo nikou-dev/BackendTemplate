@@ -19,7 +19,6 @@ import resetSchema from "@/schemas/auth/reset.schema";
 import verifySchema from "@/schemas/auth/verify.schema";
 
 import buildResetEmail from "@/utils/email/templates/reset";
-
 import { resend } from "@/utils/email/resend";
 
 const secret = new TextEncoder().encode(process.env.JWT_SECRET!);
